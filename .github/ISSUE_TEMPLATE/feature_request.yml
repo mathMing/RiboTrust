@@ -1,0 +1,37 @@
+name: 功能建议
+description: 说明使用场景、目标与可验证的验收条件。
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        每条建议聚焦一个需求。请用内置样例或虚构数据举例，避免披露未公开的研究材料。
+  - type: textarea
+    id: need
+    attributes:
+      label: 使用场景与问题
+      description: 谁在完成哪项任务？目前在哪一步受阻？
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 希望如何改进
+      description: 指出需要改动的页面、接口或流程，以及本次不涉及的内容。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收条件
+      description: 写出可执行的检查步骤和预期结果，必要时包含失败场景。
+      placeholder: |
+        - [ ] 使用内置样例完成指定操作后，可看到预期结果。
+        - [ ] 服务不可用时，页面保留输入并提示重试。
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 数据影响与兼容性
+      description: 是否改变文件传输、工作区隔离、数据库结构、报告快照或模拟数据标识？旧版本如何兼容？

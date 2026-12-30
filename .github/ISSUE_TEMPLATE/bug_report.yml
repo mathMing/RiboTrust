@@ -1,0 +1,41 @@
+name: 缺陷报告
+description: 提供可复现的操作步骤、预期结果和实际表现。
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请优先使用内置样例复现。请勿粘贴密钥、Cookie、数据库、个人路径或未公开的结构数据。
+        如果涉及越权、数据泄露或其他安全问题，请停止填写，按仓库根目录 SECURITY.md 私下报告。
+  - type: input
+    id: environment
+    attributes:
+      label: 版本与运行环境
+      description: 请注明版本或提交号、系统、Node.js 和浏览器版本。图形问题请补充 WebGL 2 支持情况。
+      placeholder: v0.1.0，Windows 11，Node.js 22.20，Chrome
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 最少复现步骤
+      description: 从哪个页面开始？用了哪份样例？执行了哪些操作？刷新页面或重启服务后能否复现？
+      placeholder: |
+        1. 打开结构数据库，选择内置样例 1URN。
+        2. 进入三维工作台。
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际表现与影响
+      description: 请注明出现频率。可附脱敏后的错误摘要或截图。
+    validations:
+      required: true
