@@ -1,0 +1,46 @@
+{
+  "name": "ribotrust-web",
+  "version": "0.1.0",
+  "description": "RiboTrust | Protein and RNA structure viewer",
+  "scripts": {
+    "check:repo": "node scripts/check-repo.mjs",
+    "db:check": "node scripts/database.mjs check",
+    "db:backup": "node scripts/database.mjs backup",
+    "test": "playwright test",
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write app components lib tests *.ts *.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "radix-ui": "^1.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "three": "^0.180.0",
+    "tw-animate-css": "^1.5.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.180.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

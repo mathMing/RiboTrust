@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.webp binary
+*.jpg binary
+*.pdf binary
+# Preserve the original fixed-width coordinate files byte for byte.
+*.pdb binary
+package-lock.json linguist-generated=true

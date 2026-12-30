@@ -1,0 +1,216 @@
+.demo-frame {
+  --gap: clamp(14px, 1.36vw, 22px);
+  font-variant-numeric: tabular-nums;
+  max-width: 1570px;
+}
+.demo-frame .demo-header {
+  margin-bottom: 24px;
+}
+.demo-heading-title,
+.demo-heading-title span,
+.demo-btn,
+.demo-pill,
+.demo-warning,
+.demo-wait,
+.demo-picker {
+  display: flex;
+  align-items: center;
+}
+.demo-heading-title {
+  gap: 13px;
+  flex-wrap: wrap;
+}
+.demo-heading-title span {
+  color: #c4adff;
+  font-size: 12px;
+  font-weight: 550;
+  background: #a08aff14;
+  border: 1px solid #a08aff38;
+  gap: 5px;
+  border-radius: 20px;
+  white-space: nowrap;
+  padding: 3px 9px;
+}
+.demo-picker {
+  padding: 6px 14px 6px 8px;
+  gap: 11px;
+  position: relative;
+  max-width: 100%;
+  border: 1px solid #303d53;
+  border-radius: 10px;
+  background: #111b29;
+  cursor: pointer;
+  transition: border-color 0.18s;
+}
+.demo-picker:focus-within,
+.demo-picker:hover {
+  border-color: #53c8b4;
+}
+.demo-picker span {
+  width: 47px;
+  height: 35px;
+  background: no-repeat center/contain;
+  flex-shrink: 0;
+}
+.demo-picker b {
+  font-size: 14px;
+  font-weight: 650;
+}
+.demo-picker small {
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: #a6b6ca;
+}
+.demo-picker svg {
+  margin-left: auto;
+  color: #abbcd0;
+}
+.demo-picker select {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.demo-picker option {
+  background: #152032;
+  color: #eef7ff;
+}
+.demo-card {
+  background: #101926;
+  border: 1px solid #263245;
+  border-radius: 14px;
+  min-width: 0;
+}
+.demo-frame .demo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  color: #d5dfee;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.5;
+  background: #172233;
+  border: 1px solid #344155;
+  white-space: nowrap;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+.demo-frame .demo-btn:hover {
+  background: #243448;
+  border-color: #47607b;
+  color: white;
+}
+.demo-frame .demo-btn.primary {
+  color: #04251f;
+  background: var(--mint);
+  border-color: transparent;
+}
+.demo-frame .demo-btn.primary:hover {
+  background: #75f0d7;
+}
+.demo-frame .demo-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.demo-pill {
+  display: inline-flex;
+  gap: 5px;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 12px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.demo-wait {
+  justify-content: center;
+  flex-wrap: wrap;
+  align-content: center;
+  padding: 15px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  color: #acbcd3;
+  gap: 10px;
+  min-height: 240px;
+}
+.demo-warning {
+  flex-wrap: wrap;
+  color: #f4bb61;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+@media (max-width: 1180px) {
+  .demo-frame .demo-header {
+    gap: 14px;
+  }
+  .demo-picker small {
+    max-width: 168px;
+  }
+  .demo-frame .demo-header p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 830px) {
+  .demo-picker {
+    width: 100%;
+  }
+  .demo-picker small {
+    max-width: none;
+  }
+  .demo-frame .demo-header {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 410px) {
+  .demo-frame .demo-header h1 {
+    font-size: 21px;
+  }
+  .demo-heading-title {
+    gap: 8px;
+  }
+  .demo-heading-title span {
+    font-size: 11px;
+    padding-inline: 7px;
+  }
+  .demo-picker {
+    gap: 8px;
+  }
+  .demo-picker small {
+    font-size: 12px;
+  }
+}
+@media print {
+  html:has(.demo-report),
+  body:has(.demo-report),
+  .platform:has(.demo-report),
+  .workspace-content:has(.demo-report),
+  main.demo-frame:has(.demo-report) {
+    display: block !important;
+    position: static !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    color-scheme: light;
+  }
+  .platform:has(.demo-report)
+    :is(.desktop-sidebar, .workspace-mobile-bar, .demo-header, .demo-warning) {
+    display: none !important;
+  }
+}

@@ -1,0 +1,488 @@
+.assessment {
+  --inset: clamp(17px, 1.7vw, 30px);
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: var(--gap);
+  min-width: 0;
+}
+.assessment header,
+.assessment h2,
+.assessment header > div,
+.row header > a,
+.counts,
+.counts > span,
+.metrics,
+.actions,
+.actions a,
+.queue li b,
+.intensity,
+.status {
+  display: flex;
+  align-items: center;
+}
+.assessment header {
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.assessment h2 {
+  gap: 9px;
+  font-size: 16px;
+  color: #e4ecfa;
+}
+.assessment h2 svg {
+  color: var(--mint);
+}
+.row header > a {
+  gap: 4px;
+  font-size: 13px;
+  color: #9eb2ca;
+}
+.row header > a:hover,
+.actions a:hover {
+  color: white;
+}
+.row section {
+  padding: 20px var(--inset);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.row .score {
+  background:
+    radial-gradient(ellipse at 20% 60%, #16374b8c, transparent 55%),
+    linear-gradient(135deg, #122031, #101926);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.score:before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  z-index: -1;
+  background: radial-gradient(circle, #93c9ff20 0.85px, transparent 1px) 0
+    0 /16px 16px;
+  mask-image: linear-gradient(95deg, #0008, transparent 70%);
+}
+.metrics {
+  flex: 1;
+  gap: 7%;
+  padding: 10px 4px 0 0;
+}
+.gauge {
+  width: 43%;
+  max-width: 239px;
+  flex-shrink: 0;
+  position: relative;
+  isolation: isolate;
+  margin-inline: auto;
+}
+.gauge svg {
+  width: 100%;
+  display: block;
+}
+.gauge > div {
+  position: absolute;
+  inset: 13% 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.gauge small {
+  font-size: 13px;
+  color: #bdd3e7;
+}
+.gauge strong {
+  font-size: clamp(44px, 4vw, 67px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #e2fffc;
+  font-weight: 650;
+}
+.gauge span {
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: #9cb1ca;
+}
+.metrics dl {
+  display: grid;
+  flex: 1;
+  gap: 17px;
+  font-size: 13px;
+}
+.metrics dl > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  color: #bac9dd;
+}
+.metrics dd {
+  font-weight: 620;
+  color: #e8f2fd;
+}
+.metrics dl > div > div,
+.intensity > span {
+  grid-column: 1/-1;
+  background: #283547;
+  border-radius: 8px;
+  height: 6px;
+  overflow: hidden;
+}
+.metrics dl > div > div i,
+.intensity i {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+}
+.counts {
+  gap: clamp(18px, 1.8vw, 36px);
+  margin: 16px 0 12px;
+}
+.counts span {
+  font-size: 13px;
+  color: #aabbd0;
+  gap: 7px;
+  white-space: nowrap;
+}
+.counts span i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.counts b {
+  color: #e9f4ff;
+  font-size: 18px;
+  font-weight: 600;
+}
+.plot {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  margin: 6px 0 32px;
+  min-height: 104px;
+}
+.axis {
+  font-size: 11px;
+  color: #8ea2bc;
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  justify-content: space-between;
+  margin: -8px 0;
+}
+.trace {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+  background: linear-gradient(to bottom, #314154 1px, transparent 1px) 0 0 /100%
+    50%;
+  border-bottom: 1px solid #354255;
+}
+.track {
+  min-width: 0;
+  position: relative;
+  display: flex;
+}
+.track > a {
+  flex: 1;
+  display: flex;
+  align-items: end;
+  min-width: 0;
+  opacity: 0.94;
+}
+.track > a:hover,
+.track > a:focus {
+  opacity: 1;
+  background: #ffffff35;
+}
+.track > a i {
+  display: block;
+  width: 100%;
+  min-width: 1px;
+  pointer-events: none;
+  transform: scaleX(0.82);
+  border-radius: 1.5px 1.5px 0 0;
+}
+.track > a[data-issue="true"] i {
+  min-width: 2.5px;
+  z-index: 1;
+  transform: none;
+}
+.track > span {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.track:last-child > span {
+  left: max(0px, min(50%, calc(100% - 10px)));
+}
+.track + .track:before {
+  content: "";
+  position: absolute;
+  inset: -2px auto -3px -3px;
+  border-left: 1px dashed #566578;
+}
+.risk p {
+  font-size: 12px;
+  color: #94a6be;
+  min-height: 19px;
+}
+.queue {
+  overflow: hidden;
+}
+.queue header {
+  padding: 17px var(--inset);
+}
+.queue header > div {
+  gap: 10px;
+}
+.queue header span {
+  font-size: 12px;
+  color: #9aabc2;
+  border-left: 1px solid #344357;
+  padding-left: 14px;
+  margin-left: 4px;
+}
+.heading,
+.queue li {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 0.83fr 1fr 0.86fr 147px;
+  gap: 10px;
+  align-items: center;
+  padding-inline: var(--inset);
+  font-size: 14px;
+  color: #d0dcef;
+  border-top: 1px solid #243043;
+  min-height: 59px;
+}
+.heading {
+  min-height: 41px;
+  font-size: 12px;
+  background: #141f30;
+  color: #91a6c0;
+}
+.heading span:last-child {
+  text-align: right;
+}
+.queue li:hover {
+  background: #152131;
+}
+.queue li b {
+  gap: 11px;
+  font-weight: 560;
+  color: #e4edf9;
+}
+.queue li b i {
+  font-style: normal;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+.queue li > span:nth-child(3) {
+  justify-self: start;
+}
+.intensity {
+  gap: 10px;
+  font-size: 13px;
+}
+.intensity > span {
+  width: 55%;
+  max-width: 80px;
+  height: 5px;
+}
+.status {
+  gap: 6px;
+  font-size: 13px;
+  color: #9eb0c9;
+}
+.status[data-status="confirmed"] {
+  color: var(--mint);
+}
+.actions {
+  gap: 16px;
+  justify-content: end;
+}
+.actions a {
+  gap: 4px;
+  color: #91bff7;
+  font-size: 13px;
+  min-height: 35px;
+}
+.actions a + a {
+  color: var(--mint);
+}
+@media (min-width: 1650px) {
+  .metrics dl {
+    font-size: 14px;
+    gap: 20px;
+  }
+  .row section {
+    padding-block: 24px;
+  }
+  .queue li {
+    min-height: 64px;
+  }
+}
+@media (max-width: 1180px) {
+  .metrics {
+    gap: 5%;
+  }
+  .gauge strong {
+    font-size: 39px;
+  }
+  .gauge small,
+  .gauge span {
+    font-size: 12px;
+  }
+  .counts {
+    gap: 14px;
+  }
+  .counts span {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .heading,
+  .queue li {
+    font-size: 13px;
+    grid-template-columns: 0.9fr 1fr 0.72fr 0.85fr 0.8fr 136px;
+  }
+  .gauge > div {
+    gap: 2px;
+  }
+}
+@media (max-width: 840px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .metrics dl {
+    max-width: 55%;
+  }
+  .metrics {
+    gap: 9%;
+  }
+  .gauge {
+    max-width: 210px;
+  }
+  .gauge strong {
+    font-size: 46px;
+  }
+  .intensity,
+  .heading span:nth-child(4) {
+    display: none;
+  }
+  .heading,
+  .queue li {
+    grid-template-columns: 1fr 1.1fr 0.78fr 0.86fr 136px;
+  }
+}
+@media (max-width: 685px) {
+  .assessment {
+    --inset: 15px;
+  }
+  .queue header {
+    gap: 14px;
+  }
+  .assessment h2 {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .queue header > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .queue header > div + div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .queue header span {
+    border: none;
+  }
+  .heading {
+    display: none;
+  }
+  .queue li {
+    min-height: 0;
+    grid-template-columns: 1fr auto auto;
+    grid-template-rows: auto auto;
+    gap: 6px 10px;
+    padding-block: 13px 8px;
+  }
+  .queue li > span:nth-child(2) {
+    grid-area: 2/1/3/2;
+    font-size: 12px;
+    color: #b4c6db;
+  }
+  .actions {
+    grid-area: 2/2/3/4;
+  }
+  .gauge strong {
+    font-size: clamp(27px, 9vw, 45px);
+  }
+  .gauge small,
+  .gauge span {
+    font-size: 11px;
+  }
+  .metrics {
+    gap: 5%;
+    padding-right: 0;
+  }
+  .metrics dl {
+    font-size: 12px;
+    gap: 11px;
+  }
+  .metrics dl > div {
+    gap: 5px;
+  }
+  .metrics dl > div > div {
+    height: 4px;
+  }
+  .row section {
+    padding-block: 16px;
+  }
+  .counts {
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .counts b {
+    font-size: 15px;
+  }
+}
+@media (max-width: 385px) {
+  .counts span {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .counts b {
+    font-size: 13px;
+  }
+  .queue li {
+    gap: 6px;
+  }
+  .gauge > div {
+    gap: 0;
+  }
+  .queue li b {
+    gap: 6px;
+  }
+  .status {
+    gap: 4px;
+  }
+  .assessment {
+    --inset: 12px;
+  }
+}
