@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { expectMolecule } from "./molecule";
 
 function button(page: Page, name: string) {
   return page.locator(".app").getByRole("button", { name, exact: true });
@@ -10,16 +11,9 @@ async function ready(page: Page) {
   await page.goto("/workbench", { waitUntil: "domcontentloaded" });
   await expect(button(page, "导出图片")).toBeEnabled({ timeout: 45000 });
   await expect(page.locator(".app h1")).toHaveText("1URN");
-  await expect(page.locator(".base")).toBeVisible();
-  await expect
-    .poll(async () =>
-      page
-        .locator(".base")
-        .evaluate((n: HTMLCanvasElement) => n.toDataURL().length),
-    )
-    .toBeGreaterThan(26000);
   await page.mouse.move(1, 1);
   await page.evaluate(() => document.fonts.ready);
+  return expectMolecule(page.locator(".base"));
 }
 
 // Probe actual opaque ribbon pixels instead of coupling the pick to sidebar
@@ -54,7 +48,7 @@ async function hoverResidue(page: Page) {
   throw new Error("未能在渲染的蛋白链上悬停并拾取残基");
 }
 
-test("桌面工作台、旋转缩放和序列定位", async ({ page }) => {
+test("桌面工作台拾取残基、隐藏链和序列定位", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (err) => errors.push(err.message));
   await ready(page);
@@ -70,19 +64,33 @@ test("桌面工作台、旋转缩放和序列定位", async ({ page }) => {
     page.locator('.letters button[aria-pressed="true"]'),
   ).toHaveCount(1);
   await button(page, "取消定位").click();
+  await expect(page.locator(".selection")).toHaveCount(0);
   await expect(page.locator("output")).toHaveText("100%");
-  const before = await canvas.evaluate((n: HTMLCanvasElement) => n.toDataURL());
+  await button(page, "隐藏 B 链").click();
+  await expect(button(page, "显示 B 链")).toBeVisible();
+  const first = page.locator(".letters button").first();
+  await first.click();
+  await expect(page.locator(".selection")).toBeVisible();
+  await expect(button(page, "隐藏 B 链")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".selection")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("工作台旋转缩放、平移与专注模式", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  const before = await ready(page);
+  const canvas = page.locator(".base");
   const box = await canvas.boundingBox();
   if (!box) throw new Error("三维画布不可见");
   await page.mouse.move(box.x + box.width * 0.42, box.y + box.height * 0.45);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.56, box.y + box.height * 0.55, {
-    steps: 5,
+    steps: 2,
   });
   await page.mouse.up();
-  await expect
-    .poll(() => canvas.evaluate((n: HTMLCanvasElement) => n.toDataURL()))
-    .not.toBe(before);
+  await expectMolecule(canvas, before);
   await button(page, "放大").click();
   await expect(page.locator("output")).toHaveText("120%");
   await button(page, "重置视角 (R)").click();
@@ -92,14 +100,6 @@ test("桌面工作台、旋转缩放和序列定位", async ({ page }) => {
   await button(page, "平移视角").click();
   await expect(canvas).toHaveAttribute("data-pan", "true");
   await button(page, "旋转视角").click();
-  await button(page, "隐藏 B 链").click();
-  await expect(button(page, "显示 B 链")).toBeVisible();
-  const first = page.locator(".letters button").first();
-  await first.click();
-  await expect(page.locator(".selection")).toBeVisible();
-  await expect(button(page, "隐藏 B 链")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page.locator(".selection")).toHaveCount(0);
   await button(page, "专注模式").click();
   await expect(page.locator(".sequences")).not.toBeVisible();
   await page.keyboard.press("Escape");
@@ -107,38 +107,38 @@ test("桌面工作台、旋转缩放和序列定位", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("切换表示方式、标签与本地图片导出", async ({ page }) => {
-  await ready(page);
+test("切换表示方式后绘出球棍与空间填充模型", async ({ page }) => {
+  let frame = await ready(page);
   for (const [name, file] of [
     ["球棍", "sticks"],
     ["空间填充", "space"],
   ]) {
-    const canvas = page.locator(".base");
-    const old = await canvas.evaluate(
-      (n: HTMLCanvasElement) => n.toDataURL().length,
-    );
     await button(page, name).click();
     await expect(button(page, name)).toHaveAttribute("aria-pressed", "true");
-    await expect
-      .poll(() =>
-        canvas.evaluate((n: HTMLCanvasElement) => n.toDataURL().length),
-      )
-      .not.toBe(old);
+    frame = await expectMolecule(page.locator(".base"), frame);
     await page.screenshot({ path: "checks/" + file + ".png" });
   }
+});
+
+test("工作台标签、配色、恢复默认与本地图片导出", async ({ page }) => {
+  const initial = await ready(page);
   await page.getByRole("switch", { name: "背景点阵" }).click();
   await expect(page.locator('[data-slot="dot-pattern"]')).toHaveCount(0);
   await page.getByRole("switch", { name: "分子链标签" }).click();
   await page.getByRole("switch", { name: "坐标轴" }).click();
   await page.locator("input[type=color]").first().fill("#ff00ff");
+  await expectMolecule(page.locator(".base"), initial);
+  await button(page, "球棍").click();
+  await expect(button(page, "球棍")).toHaveAttribute("aria-pressed", "true");
   await button(page, "恢复默认").click();
   await expect(page.locator("input[type=color]").first()).toHaveValue(
     "#32dcc2",
   );
   await expect(button(page, "丝带")).toHaveAttribute("aria-pressed", "true");
-  const pending = page.waitForEvent("download");
-  await button(page, "导出图片").click();
-  const down = await pending;
+  const [down] = await Promise.all([
+    page.waitForEvent("download"),
+    button(page, "导出图片").click(),
+  ]);
   expect(down.suggestedFilename()).toEqual("RiboTrust-1URN.png");
   await down.saveAs("checks/export.png");
 });
