@@ -37,6 +37,14 @@ async function expectMolecule(canvas: Locator) {
 }
 
 async function home(page: Page, name: string) {
+  const shadowWarnings: string[] = [];
+  page.on("console", (message) => {
+    if (
+      message.type() === "warning" &&
+      message.text().includes("PCFSoftShadowMap")
+    )
+      shadowWarnings.push(message.text());
+  });
   await page.goto("/");
   const hero = page.getByTestId("hero-canvas");
   await expect(hero).toHaveAttribute("data-ready", "true", { timeout: 45000 });
@@ -45,6 +53,7 @@ async function home(page: Page, name: string) {
   await page.getByText("进入工作台", { exact: true }).first().click();
   await expect(page).toHaveURL(/\/workbench(?:\?|$)/);
   await expectMolecule(page.locator(".base"));
+  expect(shadowWarnings).toEqual([]);
 }
 
 test("科技首页与工作台入口，科研概览与结构库侧栏切换", async ({ page }) => {
