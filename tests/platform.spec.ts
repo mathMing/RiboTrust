@@ -91,6 +91,17 @@ test("结构数据库搜索、收藏、持久化和打开指定条目", async ({
 });
 
 test("结构库上传到本站，刷新后从数据库重新加载原文件", async ({ page }) => {
+  // Samples render before the first catalog request completes. Hold that
+  // request open to exercise the real loading state, then let it reach SQLite.
+  const catalog = Promise.withResolvers<void>();
+  await page.route(
+    "**/api/catalog",
+    async (route) => {
+      await catalog.promise;
+      await route.continue();
+    },
+    { times: 1 },
+  );
   await page.goto("/library");
   await expect(page.getByTestId("item-1URN")).toBeVisible();
   await page
@@ -110,17 +121,28 @@ test("结构库上传到本站，刷新后从数据库重新加载原文件", as
     if (/\/api\/structures\/local-.*\/file$/.test(req.url()))
       reads.push(req.url());
   });
-  await page.locator("input[type=file]").first().setInputFiles({
-    name,
-    mimeType: "chemical/x-pdb",
-    buffer,
-  });
+  const input = page.getByRole("dialog").getByLabel("选择结构文件");
+  try {
+    await expect(input).toBeDisabled();
+  } finally {
+    catalog.resolve();
+  }
+  await expect(input).toBeEnabled();
+  const [upload] = await Promise.all([
+    page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname === "/api/structures" &&
+        response.request().method() === "POST",
+    ),
+    input.setInputFiles({ name, mimeType: "chemical/x-pdb", buffer }),
+  ]);
+  expect(upload.status()).toBe(201);
   const imported = page
     .locator('[data-testid^="item-"]')
     .filter({ hasText: name });
   await expect(imported).toBeVisible();
   await page.evaluate(() => localStorage.clear());
-  await page.reload();
+  await page.reload({ waitUntil: "domcontentloaded" });
   await expect(imported).toBeVisible();
   await imported.locator('[data-action="open"]').click();
   await expect(page.locator(".app h1")).toHaveText(name);
