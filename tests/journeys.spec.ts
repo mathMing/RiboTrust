@@ -34,9 +34,12 @@ test("首页样例切换与移动导航", async ({ page }) => {
 });
 
 test("批量导入、筛选、刷新与移除后概览一致", async ({ page }) => {
+  // This journey renders two local WebGL previews and renders the survivor
+  // again after reload. Keep the per-assertion timeout for every step.
+  test.setTimeout(120_000);
   await page.goto("/dashboard");
   await page.getByRole("link", { name: "导入结构" }).click();
-  const input = page.locator("input[type=file]");
+  const input = page.getByRole("dialog").getByLabel("选择结构文件");
   await expect(input).toBeEnabled();
   await input.setInputFiles([
     "public/structures/1URN.pdb",
@@ -51,9 +54,16 @@ test("批量导入、筛选、刷新与移除后概览一致", async ({ page }) 
   await page.getByRole("button", { name: "删除 1URN.pdb" }).click();
   await page.getByRole("button", { name: "确认移除" }).click();
   await expect(page.locator(".structure-card")).toHaveCount(1);
-  await page.reload();
+  const [catalog] = await Promise.all([
+    page.waitForResponse("**/api/catalog"),
+    page.reload({ waitUntil: "domcontentloaded" }),
+  ]);
+  expect(catalog.status()).toBe(200);
   await expect(page.locator(".structure-card")).toHaveCount(4);
   await expect(page.locator(".entry-name").first()).toHaveText("1B7F.pdb");
+  await expect(page.getByRole("button", { name: "删除 1URN.pdb" })).toHaveCount(
+    0,
+  );
   await page.locator('.workspace-nav a[href="/dashboard"]').click();
   await expect(page.locator(".number-card strong").first()).toHaveText("4");
   await page.getByRole("button", { name: "收起导航栏" }).click();
