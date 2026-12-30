@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { expectMolecule } from "./molecule";
 
 async function snapshot(page: Page, name: string) {
   await page.mouse.move(1, 1);
@@ -10,30 +11,6 @@ async function snapshot(page: Page, name: string) {
     ),
   ).toBe(true);
   await page.screenshot({ path: "checks/" + name + ".png" });
-}
-
-// All viewers draw transparent backgrounds. Check actual painted samples,
-// rather than just testing for the presence of a canvas or loading metadata.
-async function expectMolecule(canvas: Locator) {
-  await expect(canvas).toBeVisible({ timeout: 45000 });
-  await expect
-    .poll(
-      () =>
-        canvas.evaluate((source: HTMLCanvasElement) => {
-          const copy = document.createElement("canvas");
-          copy.width = copy.height = 64;
-          const ctx = copy.getContext("2d")!;
-          ctx.drawImage(source, 0, 0, 64, 64);
-          const image = ctx.getImageData(0, 0, 64, 64).data;
-          let count = 0;
-          for (let i = 3; i < image.length; i += 4) {
-            if (image[i] > 80) count++;
-          }
-          return count;
-        }),
-      { timeout: 45000 },
-    )
-    .toBeGreaterThan(30);
 }
 
 async function home(page: Page, name: string) {

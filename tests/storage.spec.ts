@@ -38,11 +38,23 @@ test("报告保存和从历史恢复，复核变更不影响已保存的快照",
   await expect(article).toContainText("补充判定");
 });
 
-test("旧版浏览器的文件、收藏、访问记录和备注只有确认后才写入", async ({
+function seedLegacyReview() {
+  localStorage.setItem(
+    "ribotrust.demo.v1.1URN.B-23",
+    JSON.stringify({
+      status: "confirmed",
+      note: "旧工作区的意见",
+      updatedAt: Date.now(),
+    }),
+  );
+}
+
+test("旧版结构库确认后复制文件、收藏和访问记录，保留旧备注", async ({
   page,
 }) => {
   await page.goto("/library");
   await expect(page.locator('.local-info[data-state="online"]')).toBeVisible();
+  await page.evaluate(seedLegacyReview);
   await page.evaluate(async () => {
     const file = await (await fetch("/structures/1URN.pdb")).blob();
     localStorage.setItem(
@@ -50,14 +62,6 @@ test("旧版浏览器的文件、收藏、访问记录和备注只有确认后�
       JSON.stringify({
         favorites: ["local-old"],
         recent: ["local-old", "1URN"],
-      }),
-    );
-    localStorage.setItem(
-      "ribotrust.demo.v1.1URN.B-23",
-      JSON.stringify({
-        status: "confirmed",
-        note: "旧工作区的意见",
-        updatedAt: Date.now(),
       }),
     );
     await new Promise<void>((resolve, reject) => {
@@ -88,7 +92,7 @@ test("旧版浏览器的文件、收藏、访问记录和备注只有确认后�
   page.on("request", (r) => {
     if (r.method() !== "GET" && r.url().includes("/api/")) writes.push(r.url());
   });
-  await page.reload();
+  await page.reload({ waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "复制旧版数据" }).click();
   expect(writes).toEqual([]);
   await page.getByRole("button", { name: "确认复制" }).click();
@@ -98,14 +102,38 @@ test("旧版浏览器的文件、收藏、访问记录和备注只有确认后�
   expect(data.items[3].id).toBe("legacy.pdb");
   expect(data.favorites).toEqual([data.items[3].key]);
   expect(data.recent).toEqual([data.items[3].key, "1URN"]);
-  await page.reload();
+  const [catalog] = await Promise.all([
+    page.waitForResponse("**/api/catalog"),
+    page.reload({ waitUntil: "domcontentloaded" }),
+  ]);
+  expect(catalog.status()).toBe(200);
   await expect(
     page.getByText("legacy.pdb", { exact: true }).first(),
   ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem("ribotrust-catalog-copy-v1") ?? "{}")
+          .complete,
+    ),
+  ).toBe(true);
   await expect(page.getByRole("button", { name: "复制旧版数据" })).toHaveCount(
     0,
   );
+  expect(
+    await (await page.request.get("/api/assessments/1URN/reviews")).json(),
+  ).toEqual({ reviews: {} });
+  expect(
+    await page.evaluate(() =>
+      localStorage.getItem("ribotrust.demo.v1.1URN.B-23"),
+    ),
+  ).toContain("旧工作区的意见");
+});
+
+test("旧版复核备注仅在主动保存后写入，刷新后从服务端恢复", async ({ page }) => {
+  const seed = await page.addInitScript(seedLegacyReview);
   await page.goto("/review?id=1URN&site=B-23");
+  await seed.dispose();
   await page.getByRole("button", { name: "载入旧版备注" }).click();
   await expect(page.getByLabel("复核备注")).toHaveValue("旧工作区的意见");
   expect(
@@ -113,7 +141,11 @@ test("旧版浏览器的文件、收藏、访问记录和备注只有确认后�
   ).toEqual({ reviews: {} });
   await page.getByRole("button", { name: "保存复核" }).click();
   await expect(page.getByRole("status")).toContainText("已保存");
-  await page.reload();
+  const [reviews] = await Promise.all([
+    page.waitForResponse("**/api/assessments/1URN/reviews"),
+    page.reload({ waitUntil: "domcontentloaded" }),
+  ]);
+  expect(reviews.status()).toBe(200);
   await expect(page.getByLabel("复核备注")).toHaveValue("旧工作区的意见");
   await expect(page.getByRole("button", { name: "载入旧版备注" })).toHaveCount(
     0,
