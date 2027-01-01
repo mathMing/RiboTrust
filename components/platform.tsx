@@ -15,6 +15,7 @@ import {
   BookOpen,
   Box,
   ChartNoAxesCombined,
+  ChartColumnIncreasing,
   Columns2,
   Database,
   House,
@@ -231,6 +232,17 @@ function Navigation({
       </div>
       <nav aria-label="工作区导航">
         <NavGroup path={path} close={close} links={navigation} />
+        <NavGroup
+          path={path}
+          close={close}
+          links={[
+            {
+              href: "/research",
+              title: "科研证据",
+              icon: ChartColumnIncreasing,
+            },
+          ]}
+        />
         <div className="nav-divider">
           <span>评估与复核</span>
           <span>演示</span>
