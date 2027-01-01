@@ -131,6 +131,11 @@
     display: none;
   }
 }
+@media (max-width: 359px) {
+  .public-tools .public-work {
+    display: none;
+  }
+}
 .public-tools .platform-guide,
 .public-work {
   gap: 8px;

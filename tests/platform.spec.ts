@@ -61,6 +61,13 @@ test("科技首页与工作台入口，科研概览与结构库侧栏切换", as
 test("移动端首页、结构数据库和单栏访问", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await home(page, "home-mobile");
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+  await expectRepositoryLink(page);
+  const brand = await page.locator(".public-nav .logo").boundingBox();
+  const repo = await page.locator(".public-nav .repository-link").boundingBox();
+  expect(brand!.x + brand!.width).toBeLessThan(repo!.x);
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/library");
   await expect(page.getByTestId("item-1URN")).toBeVisible();
   await snapshot(page, "library-mobile");
