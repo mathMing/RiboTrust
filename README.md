@@ -1,12 +1,26 @@
 # RiboTrust · 蛋白质与 RNA 三维结构探索平台
 
-本机运行的全栈网站，使用 Next.js、React、Three.js 和 SQLite。结构库、收藏、最近访问、人工复核和报告已接入本机 API。三维交互需要 WebGL 2。AI 评估仅返回内置模拟记录，未实现模型训练、推理、结构预测或自动对齐。
+RiboTrust 支持在三维结构中定位残基、并排对比模型、记录人工复核意见并生成报告。AI 评分和风险标记使用内置模拟数据。科研证据页基于公开评分回测复核策略。
+
+**[下载两分钟功能演示 · 普通话配音、中文字幕](https://github.com/mathMing/RiboTrust/releases/download/v0.1.2/RiboTrust-Mandarin.mp4)** · [下载字幕](https://github.com/mathMing/RiboTrust/releases/download/v0.1.2/RiboTrust-Mandarin.srt) · [查看参赛证明](#参赛经历)
+
+演示录制于 `eafc3dc`，包含 v0.1.2 发布后新增的科研证据页。
+
+![首页](docs/images/home.png)
+
+## 参赛经历
+
+在第四届世界科学智能大赛「生物结构预测赛道：RNA-蛋白复合物结构预测」中，**pre** 队（参赛成员：段明达）获得**初赛第 44 名**。该赛道共有 3,475 支队伍参赛。
+
+<a href="docs/images/world-ai4s-pre-certificate.png"><img src="docs/images/world-ai4s-pre-certificate.png" width="318" alt="第四届世界科学智能大赛参赛证明，pre 队，初赛第 44 名，点击查看原图"></a>
+
+## 项目说明
+
+网站在本机运行，使用 Next.js、React、Three.js 和 SQLite。结构库、收藏、最近访问、人工复核和报告已接入本机 API。三维交互需要 WebGL 2。当前版本未实现模型训练、推理、结构预测或自动对齐。
 
 [接口与数据库说明](BACKEND.md) · [数据库建表脚本](db/001_initial.sql) · [本机健康检查](http://127.0.0.1:3418/api/health)
 
 [贡献指南](CONTRIBUTING.md) · [安全说明](SECURITY.md) · [版本记录](CHANGELOG.md) · [授权状态](LICENSE)
-
-![首页](docs/images/home.png)
 
 ## 启动
 
