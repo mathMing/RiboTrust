@@ -170,6 +170,12 @@ export function Dashboard() {
         </div>
         <div className="page-actions">
           <Button asChild variant="outline">
+            <Link href="/research">
+              <ArrowUpRight />
+              查看科研证据
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
             <Link href="/compare">
               <Columns2 />
               多模型对比
