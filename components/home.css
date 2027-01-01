@@ -108,6 +108,29 @@
   width: 1px;
   background: #303945;
 }
+.public-tools .repository-link {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 36px;
+  color: #d6e2f0;
+}
+.public-tools .repository-link svg {
+  color: var(--mint);
+}
+@media (min-width: 981px) and (max-width: 1160px) {
+  .public-tools {
+    gap: 12px;
+  }
+  .public-tools .platform-guide span {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .public-tools .repository-link svg {
+    display: none;
+  }
+}
 .public-tools .platform-guide,
 .public-work {
   gap: 8px;

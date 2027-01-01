@@ -18,6 +18,7 @@ import {
   ChartColumnIncreasing,
   Columns2,
   Database,
+  GitBranch,
   House,
   Menu,
   PanelLeftClose,
@@ -145,6 +146,23 @@ function Guide() {
   );
 }
 
+function RepositoryLink({ compact = false }: { compact?: boolean }) {
+  return (
+    <a
+      className="repository-link"
+      href="https://github.com/mathMing/RiboTrust"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="GitHub 私有仓库（在新标签页打开）"
+      title="GitHub 私有仓库，需登录有访问权限的账号"
+    >
+      {!compact && <GitBranch />}
+      <span>{compact ? "GitHub" : "GitHub 私有仓库"}</span>
+      {compact && <ArrowUpRight />}
+    </a>
+  );
+}
+
 export function HomeHeader({ exampleId }: { exampleId: string }) {
   return (
     <header className="public-nav">
@@ -162,6 +180,7 @@ export function HomeHeader({ exampleId }: { exampleId: string }) {
         <Link href={"/assessment?id=" + exampleId}>AI 可信评估</Link>
       </nav>
       <div className="public-tools">
+        <RepositoryLink compact />
         <Guide />
         <i />
         <Link className="public-work" href="/dashboard">
@@ -260,6 +279,7 @@ function Navigation({
         </Suspense>
       </nav>
       <div className="nav-base">
+        <RepositoryLink />
         <Guide />
         <button
           type="button"
