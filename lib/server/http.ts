@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import type { DatabaseSync } from "node:sqlite";
 import { database } from "./database";
+import { workspaceOrigin } from "./origin";
 
 export class ApiError extends Error {
   constructor(
@@ -22,16 +23,19 @@ const hash = (token: string) =>
   createHash("sha256").update(token).digest("hex");
 
 function checkOrigin(request: NextRequest) {
-  const host = request.headers.get("host")?.toLowerCase();
+  const expected = workspaceOrigin(
+    request.headers.get("host"),
+    request.nextUrl.protocol,
+    process.env.RIBOTRUST_ORIGIN,
+  );
   const origin = request.headers.get("origin");
   const site = request.headers.get("sec-fetch-site");
   if (
-    !host ||
-    !/^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d{1,5})?$/.test(host) ||
+    !expected ||
     (site && !["same-origin", "none"].includes(site)) ||
-    (origin && origin !== request.nextUrl.protocol + "//" + host)
+    (origin && origin !== expected)
   ) {
-    throw new ApiError(403, "只允许本站访问本机工作区。");
+    throw new ApiError(403, "只允许本站访问当前工作区。");
   }
 }
 
@@ -62,7 +66,12 @@ function openSession({ db, request }: Context) {
     httpOnly: true,
     sameSite: "strict",
     path: "/api",
-    secure: request.nextUrl.protocol === "https:",
+    secure:
+      workspaceOrigin(
+        request.headers.get("host"),
+        request.nextUrl.protocol,
+        process.env.RIBOTRUST_ORIGIN,
+      )?.startsWith("https://") === true,
     maxAge: 60 * 60 * 24 * 365,
   });
   return response;
@@ -114,7 +123,7 @@ export function route(
         Response.json(
           {
             error: {
-              message: "本机数据库暂时不可用，请检查服务日志和数据目录权限。",
+              message: "工作区数据库暂时不可用，请检查服务日志和数据目录权限。",
             },
           },
           { status: 500 },

@@ -20,13 +20,13 @@ async function fetchLocal(path: string, init: RequestInit = {}) {
     });
   } catch (e) {
     if (init.signal?.aborted) throw e;
-    throw new Error("无法连接本机服务，请确认服务已启动并重试。");
+    throw new Error("无法连接本站服务，请确认服务已启动并重试。");
   }
   if (!response.ok) {
     const result = await response.json().catch(() => null);
     if (response.status === 401) session = undefined;
     throw new Error(
-      result?.error?.message || "本机服务暂时不可用，请稍后重试。",
+      result?.error?.message || "本站服务暂时不可用，请稍后重试。",
     );
   }
   return response;

@@ -173,7 +173,7 @@ export function Review() {
       await saveReview(active, draft.status, draft.note);
     } catch (error) {
       setSaveError(
-        error instanceof Error ? error.message : "本机数据库未能保存复核记录。",
+        error instanceof Error ? error.message : "工作区数据库未能保存复核记录。",
       );
       return;
     }
@@ -303,7 +303,7 @@ export function Review() {
             </div>
             {!record && !changed(active) && legacy[active.key] && (
               <div className="demo-warning mt-4">
-                旧版浏览器记录可载入为草稿。点击“保存复核”后才会写入本机数据库。
+                旧版浏览器记录可载入为草稿。点击“保存复核”后才会写入工作区数据库。
                 <button
                   className="demo-btn"
                   disabled={savingReview}
@@ -353,7 +353,7 @@ export function Review() {
                   : record
                     ? "更新于 " +
                       new Date(record.updatedAt).toLocaleString("zh-CN")
-                    : "保存至本机数据库并同步至报告"}
+                    : "保存至工作区数据库并同步至报告"}
               </span>
               <button
                 className="demo-btn primary"

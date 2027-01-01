@@ -166,7 +166,7 @@ export function Dashboard() {
       <header className="page-heading">
         <div>
           <h1>科研概览</h1>
-          <p>查看本机数据库中当前工作区的结构统计与最近访问记录。</p>
+          <p>查看工作区数据库中当前工作区的结构统计与最近访问记录。</p>
         </div>
         <div className="page-actions">
           <Button asChild variant="outline">
