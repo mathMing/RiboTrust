@@ -95,7 +95,7 @@ function Guide() {
             <div>
               <b>管理结构</b>
               <p>
-                在结构数据库中导入 PDB、ENT、CIF 或 mmCIF。导入的结构保存到本机
+                在结构数据库中导入 PDB、ENT、CIF 或 mmCIF。导入的结构保存到本站
                 SQLite 数据库，可按编号搜索或收藏。
               </p>
             </div>
@@ -224,7 +224,13 @@ function Navigation({
   toggle?: () => void;
 }) {
   const { ready, connected, refresh } = useCatalog();
-  const status = !ready ? "连接数据库…" : connected ? "本机数据库" : "重新连接";
+  const status = !ready
+    ? "连接数据库…"
+    : connected
+      ? process.env.NEXT_PUBLIC_RIBOTRUST_CLOUD === "1"
+        ? "云端数据库"
+        : "本机数据库"
+      : "重新连接";
   return (
     <div className="workspace-nav" data-compact={folded}>
       <div className="workspace-brand">
@@ -263,7 +269,7 @@ function Navigation({
           disabled={!ready || connected}
           title={
             connected
-              ? "已连接本机 SQLite 数据库，当前浏览器使用独立工作区"
+              ? "已连接本站 SQLite 数据库，当前浏览器使用独立工作区"
               : status
           }
           onClick={() => void refresh()}

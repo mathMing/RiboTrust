@@ -186,7 +186,7 @@ function createCatalog() {
           ready: true,
           connected: false,
           storageError:
-            (e instanceof Error ? e.message : "无法连接本机数据库") +
+            (e instanceof Error ? e.message : "无法连接工作区数据库") +
             " 当前显示内置样例或上次加载的记录。",
         });
       }

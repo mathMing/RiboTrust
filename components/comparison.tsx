@@ -281,7 +281,7 @@ export function Comparison() {
       {missing && (
         <div className={styles.notice} role="status">
           <CircleAlert size={16} />
-          所选结构已移除或在本机不可用，已显示替代示例。
+          所选结构已移除或在当前工作区不可用，已显示替代示例。
           <button onClick={() => setPair(a.key, b.key)}>确认</button>
         </div>
       )}

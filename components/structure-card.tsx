@@ -99,7 +99,7 @@ export function StorageNotice() {
   if (!ready)
     return (
       <div role="status" className="import-status">
-        正在连接本机数据库…
+        正在连接工作区数据库…
       </div>
     );
   if (!storageError) return null;

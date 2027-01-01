@@ -152,7 +152,7 @@ function DemoData({
       {stale && (
         <p role="status" className="demo-warning">
           <TriangleAlert size={16} />
-          暂时无法同步复核记录，当前显示上一次获取的内容。请检查本机服务并刷新。
+          暂时无法同步复核记录，当前显示上一次获取的内容。请检查本站服务并刷新。
         </p>
       )}
       {children}

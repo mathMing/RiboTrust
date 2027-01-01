@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     default: "RiboTrust · 蛋白质与 RNA 三维结构探索平台",
     template: "%s · RiboTrust",
   },
-  description: "在本机管理、查看与对比蛋白质和 RNA 三维结构，体验模拟评估与复核。",
+  description: "管理、查看与对比蛋白质和 RNA 三维结构，体验模拟评估与复核。",
 };
 
 export default function RootLayout({

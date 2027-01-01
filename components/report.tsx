@@ -76,7 +76,7 @@ function savedAt(record: ReportMeta) {
 function failure(error: unknown) {
   return error instanceof Error
     ? error.message
-    : "无法连接本机数据库，请重试。";
+    : "无法连接工作区数据库，请重试。";
 }
 
 function ReportHistory({
@@ -404,7 +404,7 @@ export function Report() {
         )}
         <p>
           {!snapshot &&
-            "报告保存到本机数据库，仅包含所选章节和已保存的复核内容。"}
+            "报告保存到工作区数据库，仅包含所选章节和已保存的复核内容。"}
           保存 PDF 时，请在打印窗口中选择“另存为 PDF”。
         </p>
       </aside>
@@ -436,7 +436,7 @@ export function Report() {
           </p>
           <p className={styles.notice}>
             评分、风险与复核条目均为模拟数据，未运行 AI
-            模型。复核状态与备注来自本机工作区，仅供演示，不能作为科研结论。
+            模型。复核状态与备注来自当前工作区，仅供演示，不能作为科研结论。
           </p>
           {active.map(({ key, label }, index) => (
             <section key={key}>

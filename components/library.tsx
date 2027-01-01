@@ -159,7 +159,7 @@ export function Library() {
     try {
       await copyLegacy(legacy);
       reset();
-      setMessage("已将旧版数据复制到本机数据库。浏览器内的原始数据已保留。");
+      setMessage("已将旧版数据复制到工作区数据库。浏览器内的原始数据已保留。");
       setLegacy(null);
       close();
     } catch (e) {
@@ -190,7 +190,11 @@ export function Library() {
       <header className="page-heading">
         <div>
           <h1>结构数据库</h1>
-          <p>浏览实验结构，管理保存在本机数据库中的坐标文件。</p>
+          <p>
+            {process.env.NEXT_PUBLIC_RIBOTRUST_CLOUD === "1"
+              ? "导入文件将保存到云端。请仅上传获准共享的结构，临时查看可使用三维工作台。"
+              : "浏览实验结构，管理保存在本机数据库中的坐标文件。"}
+          </p>
         </div>
         <div className="page-actions">
           <Button
@@ -371,19 +375,23 @@ export function Library() {
           <DialogHeader>
             <DialogTitle>
               {copying
-                ? "将旧版数据复制到本机数据库？"
+                ? "将旧版数据复制到工作区数据库？"
                 : deleting
                   ? "从结构库移除？"
                   : "导入结构"}
             </DialogTitle>
             <DialogDescription className="break-all">
               {copying
-                ? "将浏览器中的旧结构文件、收藏和最近记录复制到当前工作区。旧版数据保持不变，最近记录优先保留当前工作区的访问。"
+                ? process.env.NEXT_PUBLIC_RIBOTRUST_CLOUD === "1"
+                  ? "旧文件、收藏和最近记录将上传至云端工作区，请确认已获得授权。"
+                  : "将浏览器中的旧结构文件、收藏和最近记录复制到当前工作区。旧版数据保持不变，最近记录优先保留当前工作区的访问。"
                 : deleting
                   ? "移除 " +
                     deleting.id +
                     " 后，收藏和最近记录也会清除。磁盘上的原文件不受影响。"
-                  : "文件会发送至本机服务并保存在当前工作区的数据库中。仅需临时查看时，请在三维工作台打开文件。"}
+                  : process.env.NEXT_PUBLIC_RIBOTRUST_CLOUD === "1"
+                    ? "文件将上传至云服务器并持久保存。请勿上传未获授权或敏感数据。只想临时查看时，请在三维工作台打开文件。"
+                    : "文件会发送至本机服务并保存在当前工作区的数据库中。仅需临时查看时，请在三维工作台打开文件。"}
             </DialogDescription>
           </DialogHeader>
           {copying ? (
@@ -439,11 +447,11 @@ export function Library() {
               )}
               <strong>
                 {busy
-                  ? "正在保存至本机数据库…"
+                  ? "正在保存至工作区数据库…"
                   : !ready
-                    ? "正在连接本机数据库…"
+                    ? "正在连接工作区数据库…"
                     : !connected
-                      ? "本机数据库未连接"
+                      ? "工作区数据库未连接"
                       : "点击选择文件，或拖放到这里"}
               </strong>
               <span>PDB、ENT、CIF、mmCIF · 每份最大 20 MB</span>
