@@ -1,109 +1,99 @@
-# RiboTrust · 蛋白质与 RNA 三维结构探索平台
+<h1 align="center"><img src="public/mark.svg" width="34" alt=""> RiboTrust</h1>
 
-RiboTrust 支持在三维结构中定位残基、并排对比模型、记录人工复核意见并生成报告。AI 评分和风险标记使用内置模拟数据。科研证据页基于公开评分回测复核策略。
+<p align="center"><strong>蛋白质–RNA 复合物的三维探索与置信度复核</strong></p>
 
-**[打开在线演示](https://8.133.201.236:8443/)** · [科研证据](https://8.133.201.236:8443/research) · [三维工作台](https://8.133.201.236:8443/workbench)
+<p align="center">
+  <a href="https://github.com/mathMing/RiboTrust/actions/workflows/ci.yml"><img alt="主分支持续集成" src="https://github.com/mathMing/RiboTrust/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/mathMing/RiboTrust/releases/latest"><img alt="最新发布版本" src="https://img.shields.io/github/v/release/mathMing/RiboTrust?color=177769"></a>
+</p>
 
-在线演示无需登录，仅提供公开样例和只读数据。当前使用自签名证书，浏览器可能提示连接不受信任。请勿在演示站输入敏感信息。导入到数据库、保存复核意见和报告请使用下方本机版。
+<p align="center">
+  <a href="https://8.133.201.236:8443/"><strong>在线体验</strong></a> ·
+  <a href="https://github.com/mathMing/RiboTrust/releases/download/v0.1.2/RiboTrust-Mandarin.mp4"><strong>下载两分钟演示</strong></a> ·
+  <a href="https://github.com/mathMing/RiboTrust/releases/download/v0.1.2/RiboTrust-Mandarin.srt">中文字幕</a> ·
+  <a href="#科研结果">科研结果</a> ·
+  <a href="#参赛经历">参赛经历</a> ·
+  <a href="#本地运行">本地运行</a>
+</p>
 
-**[下载两分钟功能演示 · 普通话配音、中文字幕](https://github.com/mathMing/RiboTrust/releases/download/v0.1.2/RiboTrust-Mandarin.mp4)** · [下载字幕](https://github.com/mathMing/RiboTrust/releases/download/v0.1.2/RiboTrust-Mandarin.srt) · [查看参赛证明](#参赛经历)
+[![RiboTrust 三维工作台入口，青色为蛋白质，紫色为 RNA](docs/images/banner.png)](https://8.133.201.236:8443/workbench?id=1URN)
 
-演示录制于 `eafc3dc`，包含 v0.1.2 发布后新增的科研证据页。
+**如果只能复核一半的预测结构，应该先看哪些？** RiboTrust 用公开的 AlphaFold 3 预测结果比较复核名单，再用独立的三维样例演示如何定位残基、记录判断和生成报告。
 
-![首页](docs/images/home.png)
+> 在线版免登录、只读，使用自签名证书。若浏览器拦截，可下载上方普通话演示或直接查看下方截图。保存复核记录请使用本机版。
+
+## 用 1URN 走完一次复核
+
+[1URN](https://www.rcsb.org/structure/1URN) 是 U1A 蛋白与 RNA 发夹的实验结构。打开下方示例，可以从一处风险提示追踪到具体的残基。
+
+| ① 查看复合物 | ② 定位 B 链第 23 位赖氨酸 |
+| :--- | :--- |
+| [![1URN 三维工作台与链序列](docs/images/workbench.png)](docs/images/workbench.png) | [![热图选中 B 链 LYS 23，三维视图同步聚焦](docs/images/heatmap.png)](docs/images/heatmap.png) |
+| [打开三维工作台](https://8.133.201.236:8443/workbench?id=1URN)，旋转结构，切换丝带、球棍和空间填充。 | [打开残基热图](https://8.133.201.236:8443/heatmap?id=1URN&site=B-23)，查看选中的 LYS 23 和周围结构。 |
+
+**③ 记录与导出**　从[复核队列](https://8.133.201.236:8443/review?id=1URN&site=B-23)查看该位点的邻近残基。在本机版保存判断后，可在[报告页](https://8.133.201.236:8443/reports?id=1URN)导出 HTML 或打印为 PDF。
+
+还可以[并排对比两份结构](https://8.133.201.236:8443/compare)，联动旋转和缩放。视角同步不会自动对齐坐标。
+
+三维坐标、链和残基编号来自 PDB。[AI 评估](https://8.133.201.236:8443/assessment?id=1URN)与热图中的风险分数为**模拟数据**，仅用于三个内置样例。平台不对上传文件运行结构预测或置信度推理。
+
+## 科研结果
+
+[打开科研证据页](https://8.133.201.236:8443/research) · [查看回测方法与对照实验](docs/research.md) · [查看年度数据](lib/research.json) · [原始数据来源](https://doi.org/10.5281/zenodo.23870599)
+
+### 同样复核 141 个目标，能少漏查多少个？
+
+回测包含五个存档年度的 **286 个预测目标**。其中 181 个目标的最差蛋白质–RNA 界面 iRMSD 超过 4 Å，按本实验标准判为失败。每年先按 RNA 链平均 ipTM 从低到高选满名额，再在 ipTM 与 RNA 平均 pLDDT 排序有分歧的目标之间换位。
+
+| 复核预算 | 复核名额 | 原名单检出 | 换位后检出 | 漏查变化 |
+| ---: | ---: | ---: | ---: | ---: |
+| 20% | 55 | 53 | 55 | 128 → 126 |
+| **50%** | **141** | **118** | **122** | **63 → 59** |
+| 70% | 198 | 145 | 151 | 36 → 30 |
+
+50% 预算下，12 次换位找回 9 个失败目标，同时换出了 5 个失败目标，**净增检出 4 个**。净增的 95% 簇重抽样区间为 −1 至 14 个，包含零。同样换位 12 次，从全体候选中换位的逻辑回归净增 5 个。现有结果还不能证明分歧策略稳定优于基线。
+
+名额按年度分别向下取整。以上数字来自公开预测评分的回顾性分析，独立外部验证尚未完成。页面展示固定汇总数据，与上方模拟复核样例相互独立。
 
 ## 参赛经历
 
-在第四届世界科学智能大赛「生物结构预测赛道：RNA-蛋白复合物结构预测」中，**pre** 队（参赛成员：段明达）获得**初赛第 44 名**。该赛道共有 3,475 支队伍参赛。
+第四届世界科学智能大赛「生物结构预测赛道：RNA-蛋白复合物结构预测」共有 3,475 支队伍参赛。**pre 队（段明达）获初赛第 44 名**。参赛排名与本项目的复核回测分别统计。
 
-<a href="docs/images/world-ai4s-pre-certificate.png"><img src="docs/images/world-ai4s-pre-certificate.png" width="318" alt="第四届世界科学智能大赛参赛证明，pre 队，初赛第 44 名，点击查看原图"></a>
+<p align="center">
+  <a href="docs/images/world-ai4s-pre-certificate.png"><img src="docs/images/world-ai4s-pre-certificate.png" width="216" alt="第四届世界科学智能大赛参赛证明，pre 队初赛第 44 名"></a><br>
+  <a href="docs/images/world-ai4s-pre-certificate.png">查看参赛证明原图</a>
+</p>
 
-## 项目说明
+## 本地运行
 
-完整版在本机运行，使用 Next.js、React、Three.js 和 SQLite。结构库、收藏、最近访问、人工复核和报告已接入本机 API。三维交互需要 WebGL 2。当前版本未实现模型训练、推理、结构预测或自动对齐。
+推荐使用 **Node.js 22.20、npm 10** 和支持 **WebGL 2** 的浏览器。主分支包含科研证据页，早期发布包功能有所不同。
 
-[接口与数据库说明](BACKEND.md) · [数据库建表脚本](db/001_initial.sql) · 本机健康检查 `http://127.0.0.1:3418/api/health`
+**Windows**　[下载当前主分支源码](https://github.com/mathMing/RiboTrust/archive/refs/heads/main.zip)，解压后双击 [`start-local.cmd`](start-local.cmd)。首次运行会安装依赖并构建，显示 Ready 后访问 `http://127.0.0.1:3418/`。
 
-[贡献指南](CONTRIBUTING.md) · [安全说明](SECURITY.md) · [版本记录](CHANGELOG.md) · [授权状态](LICENSE)
+**命令行**　安装 Git 后执行以下命令。若 Windows PowerShell 禁止运行 npm 脚本，可将 `npm` 换成 `npm.cmd`。
 
-## 启动
-
-**Windows 快速预览**　推荐使用已验证的 Node.js 22.20 和 npm 10。双击 `start-local.cmd` 启动网站与 API，等待窗口显示 Ready，打开 本地工作台 `http://127.0.0.1:3418/`。保持窗口打开，按 Ctrl+C 可结束服务。源码包首次启动会联网安装依赖并在本机构建。改动源码后，使用开发模式或重新运行构建。
-
-第一次访问 API 会创建 `data/ribotrust.sqlite` 并写入三份内置结构和模拟评估，无需额外安装数据库。Node.js 22.20 可能输出 `node:sqlite` 的实验性功能提醒。数据库保存到磁盘，重启服务后继续使用同一浏览器和网址即可。
-
-在 Windows PowerShell 中进入当前目录。开发使用 Node.js 22.20 与 npm 10。首次从源码包运行，先执行 `npm.cmd ci` 安装锁文件中的依赖。当前工作区已经安装。
-
-```powershell
-npm.cmd run dev
+```bash
+git clone https://github.com/mathMing/RiboTrust.git
+cd RiboTrust
+npm ci
+npm run dev
 ```
 
-打开 本地开发页 `http://127.0.0.1:3000`。如端口已占用，以终端提示为准。生产预览使用以下命令。
+打开 `http://127.0.0.1:3000/`。首次请求 API 时自动初始化 SQLite 与三份内置样例。工作台临时文件只在当前标签页处理，显式导入结构库的文件会写入本机数据库。
 
-```powershell
-npm.cmd run build
-npm.cmd run start -- --port 3418
-```
+## 项目实现
 
-打开 本地生产预览 `http://127.0.0.1:3418`。这两种启动方式默认仅监听本机。
-
-## 页面与本地数据
-
-下表链接打开只读演示，功能说明以本机完整版为准。
-
-| 在线演示 | 本机版功能 |
-| --- | --- |
-| [首页](https://8.133.201.236:8443/) | 拖动旋转当前分子，切换三个示例。点击“进入工作台”继续查看当前样例。 |
-| [科研概览](https://8.133.201.236:8443/dashboard) | 查看结构总数、分子链数、残基总数、收藏及访问记录。环形图可切换按残基数或链数统计。统计合并库中每份文件的可见数据范围，不做跨文件去重。 |
-| [结构数据库](https://8.133.201.236:8443/library) | 批量导入，在列表或网格中搜索、筛选、排序、收藏与移除。选择两份结构后点击“开始对比”。 |
-| [多模型对比](https://8.133.201.236:8443/compare) | 并排查看两份文件，切换丝带、球棍和空间填充，联动旋转、平移与缩放，交换左右模型或独立查看。下方表格显示文件元数据。 |
-| [三维工作台](https://8.133.201.236:8443/workbench) | 独立查看结构，按链改色、显隐，从残基序列定位到三维视图，导出图片。 |
-| [AI 可信评估中心](https://8.133.201.236:8443/assessment) | 查看三个内置结构的模拟综合分、四个分项和风险分布。点击柱条或复核项的“热图定位”查看残基。 |
-| [残基级风险热图](https://8.133.201.236:8443/heatmap) | 按链和风险等级筛选，点选色块与三维模型双向定位。带角标的残基有预设复核项。 |
-| [智能复核中心](https://8.133.201.236:8443/review) | 筛选队列，查看模拟提示和相邻片段，手动确认、排除或恢复待复核状态，保存备注。 |
-| [科研报告生成](https://8.133.201.236:8443/reports) | 设置标题、作者和章节，保存报告快照，查看和删除历史版本，下载离线 HTML 或通过浏览器打印另存为 PDF。 |
-| [科研证据](https://8.133.201.236:8443/research) | 按年份和复核预算查看回测结果，下载汇总数据。详见[数据说明](docs/research.md)。 |
-
-**工作区与数据**　结构库导入会将文件发送到本机服务并写入 SQLite。工作台直接导入只在当前浏览器中临时使用。收藏和最近 12 条去重访问记录由服务端保存。本站通过 Cookie 识别匿名工作区。更换浏览器、地址或端口会进入不同工作区。清除 Cookie 后无法从页面重新访问原工作区，磁盘中的数据仍会保留。请保留原始文件并导出重要报告。
-
-**旧版数据**　继续使用之前的浏览器和端口。在结构数据库中点击“复制旧版数据”，确认后将浏览器中的旧文件、收藏和访问记录复制到本机数据库。复核页可对已有旧备注且尚无服务端记录的条目点击“载入旧版备注”，核对后点击“保存复核”。两种操作均保留原始浏览器数据。
-
-对比视图按各自初始方向与取景范围同步相机，不能据此判断两份坐标已经配准，也不能将并排图中的相对大小解释为真实尺度。三份内置示例是不同的实验结构。比较同一研究对象的不同模型时，请导入相应文件。
-
-## 在本机完成一次模拟复核
-
-1. 打开 1URN 评估示例 `http://127.0.0.1:3418/assessment?id=1URN`，点击任一重点复核项的“热图定位”。
-2. 用热图查看预选残基。在手机上可点“看 3D”跳到结构详情。点击“复核此残基”打开同一条记录。
-3. 选择人工判定，填写备注并点击“保存复核”。同一页面内可暂存多条草稿，离开页面或切换结构前请逐条保存。
-4. 点击“生成科研报告”查看已保存的结果。可下载独立 HTML 或用浏览器另存为 PDF。打印时可关闭浏览器的页眉和页脚。
-
-**数据边界**　预设的分数、风险等级、风险值和复核提示仅用于界面演示，不能作为科研结论。热图的残基名称、编号和三维位置来自内置实验结构。三维视图按链着色，风险色只在二维图表中使用。预设数据仅适用于三个内置样例，用户导入的文件不会套用这些分数。
-
-已提交的复核意见按工作区、结构与残基入库。点击“保存报告”将标题、作者、所选章节以及当时的数据保存为只读快照。随后修改复核意见不会改写既有快照。“历史报告”按样例列出已保存版本。请妥善保存包含复核备注的导出文件。
-
-![热图与三维定位](docs/images/heatmap.png)
-
-## 三维工作台操作
-
-- 点击左上角结构编号或“示例库”切换结构。通过“导入结构”选择或拖入 PDB、ENT、CIF 或 mmCIF。处理在当前标签页内完成，刷新即清除。上限为 20 MB、7000 个残基、80 条链与 25 万个可识别重原子。大文件实际流畅度取决于浏览器和设备。
-- 左键拖动旋转，右键或 Shift 加拖动平移，滚轮缩放。触屏支持单指旋转和双指缩放。下方工具条支持平移、缩放、自动旋转与还原。R 重置视角，Esc 取消定位或退出专注模式。
-- 在画布或序列上点选残基。选择隐藏链的残基会重新显示该链。调整链卡上的颜色和眼睛图标可改变颜色与显隐。小屏从右上角的设置打开同一组控件。
-- “导出图片”生成当前三维视角的 PNG，包含编号及启用的链标注和坐标轴。单独导出不含面板、点阵和操作控件。
-
-## 数据范围
-
-| 样例 | 展示链 | 详情 |
+| 模块 | 技术与实现 | 代码入口 |
 | --- | --- | --- |
-| [1URN](https://www.rcsb.org/structure/1URN) | B、Q | U1A 蛋白与 RNA 发夹复合物 |
-| [1M8Y](https://www.rcsb.org/structure/1M8Y) | A、C | PUM1 与 NRE2-10 RNA 复合物 |
-| [1B7F](https://www.rcsb.org/structure/1B7F) | A、P | SXL 与 tra 前体 mRNA 复合物 |
+| 三维工作台 | Three.js 与 WebGL 2 渲染分子，链、序列和画布共享残基定位 | [坐标读取](lib/coordinates.js) · [三维渲染](lib/stage.js) · [标注](lib/overlay.ts) |
+| 结构管理与对比 | Next.js、React 和 TypeScript 管理结构库，双视窗可同步视角 | [结构库](lib/catalog.tsx) · [双模型对比](components/comparison.tsx) |
+| 复核与报告 | 同源 API 与 SQLite 按工作区保存复核记录和报告快照 | [接口](app/api) · [建表脚本](db/001_initial.sql) · [模拟数据](lib/server/fixtures.ts) |
+| 回测结果 | 按年份和预算校验并汇总数据，支持 CSV 导出 | [汇总逻辑](lib/research.ts) · [证据页](components/evidence.tsx) · [回归测试](tests/research.spec.ts) |
 
-使用工作区 RiboView 的原始 PDB 文件，并在其坐标读取与渲染代码基础上进行适配。示例选择表内两条链，直接导入完整条目时会显示所有可识别的聚合物链。只展示首个模型中具有坐标的可识别残基，不展开晶体对称操作，不显示水、小分子与部分修饰残基。丝带、核酸碱基、球棍连接及原子半径均为可视化表示。颜色按链分配，不代表预测置信度。
+[功能与操作指南](docs/guide.md) · [后端与数据库](BACKEND.md) · [Linux 部署](deploy/README.md) · [测试与贡献](CONTRIBUTING.md)
 
-## 代码与检查
+## 数据与授权
 
-- 四个演示页面共享 `app/(demo)/layout.tsx` 和 `components/demo-frame.tsx`。预设数据由 `lib/server/fixtures.ts` 提供，服务端逻辑位于 `lib/server`，接口位于 `app/api`。浏览器和接口测试位于 `tests`。
-- 路由在 `app`。公共导航在 `components/platform.tsx`，本地状态与浏览器存储在 `lib/catalog.tsx`。首页、概览、数据库、对比与工作台分别对应 components 下的 home、dashboard、library、comparison 与 workbench。三维视图与叠加标注见 `lib/stage.js` 和 `lib/overlay.ts`。组件出处与授权见 [licenses](licenses/README.md)。
-- 遵循 [DESIGN.md](DESIGN.md)、[AGENTS.md](AGENTS.md) 和 [项目 Skill](.agents/skills/ribotrust-viewer/SKILL.md)。
-- 运行 `npm.cmd run lint`、`npm.cmd run typecheck`、`npm.cmd run build`。随后运行 `npm.cmd test`。测试使用本机 Chrome 的无头模式，默认在 3417 启动独立服务并使用 `data/playwright.sqlite`。如设置 `PREVIEW_URL`，该网址的数据库会收到测试记录，请只指向专用测试实例。只有 Edge 时可设置 `$env:BROWSER_CHANNEL='msedge'`。
-- 桌面和手机截图保存在 checks 下。浏览器测试通过软件 WebGL 检查交互，不代表实机显卡性能。
+内置实验结构来自 RCSB PDB，分别为 [1URN](https://www.rcsb.org/structure/1URN)、[1M8Y](https://www.rcsb.org/structure/1M8Y) 和 [1B7F](https://www.rcsb.org/structure/1B7F)。[样例链与显示范围](docs/guide.md#数据范围)列出了各条目的展示子集。演示视频录制于 `eafc3dc`，随 [v0.1.2](https://github.com/mathMing/RiboTrust/releases/tag/v0.1.2) 附件提供。
+
+[版本记录](CHANGELOG.md) · [安全说明](SECURITY.md) · [第三方声明](licenses/README.md) · [授权状态](LICENSE)
