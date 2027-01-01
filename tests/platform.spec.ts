@@ -14,8 +14,9 @@ async function snapshot(page: Page, name: string) {
 }
 
 async function expectRepositoryLink(page: Page) {
-  const link = page.getByRole("link", { name: /GitHub 私有仓库/ });
+  const link = page.getByRole("link", { name: /GitHub 项目仓库/ });
   await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute("title", "在 GitHub 查看 RiboTrust 源码");
   await expect(link).toHaveAttribute(
     "href",
     "https://github.com/mathMing/RiboTrust",
