@@ -153,11 +153,11 @@ function RepositoryLink({ compact = false }: { compact?: boolean }) {
       href="https://github.com/mathMing/RiboTrust"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="GitHub 私有仓库（在新标签页打开）"
-      title="GitHub 私有仓库，需登录有访问权限的账号"
+      aria-label="GitHub 项目仓库（在新标签页打开）"
+      title="在 GitHub 查看 RiboTrust 源码"
     >
       {!compact && <GitBranch />}
-      <span>{compact ? "GitHub" : "GitHub 私有仓库"}</span>
+      <span>{compact ? "GitHub" : "GitHub 项目仓库"}</span>
       {compact && <ArrowUpRight />}
     </a>
   );
