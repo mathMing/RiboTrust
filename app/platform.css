@@ -73,6 +73,7 @@
   stroke-width: 1.8;
 }
 .workspace-nav nav a:hover,
+.nav-base a:hover,
 .nav-base button:hover {
   background-color: #1a2534;
   color: white;

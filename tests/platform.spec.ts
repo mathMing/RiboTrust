@@ -13,6 +13,17 @@ async function snapshot(page: Page, name: string) {
   await page.screenshot({ path: "checks/" + name + ".png" });
 }
 
+async function expectRepositoryLink(page: Page) {
+  const link = page.getByRole("link", { name: /GitHub 私有仓库/ });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute(
+    "href",
+    "https://github.com/mathMing/RiboTrust",
+  );
+  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+}
+
 async function home(page: Page, name: string) {
   const shadowWarnings: string[] = [];
   page.on("console", (message) => {
@@ -23,6 +34,7 @@ async function home(page: Page, name: string) {
       shadowWarnings.push(message.text());
   });
   await page.goto("/");
+  await expectRepositoryLink(page);
   const hero = page.getByTestId("hero-canvas");
   await expect(hero).toHaveAttribute("data-ready", "true", { timeout: 45000 });
   await expectMolecule(hero);
@@ -35,6 +47,7 @@ async function home(page: Page, name: string) {
 
 test("科技首页与工作台入口，科研概览与结构库侧栏切换", async ({ page }) => {
   await home(page, "home");
+  await expectRepositoryLink(page);
   await page.locator('.workspace-nav a[href="/dashboard"]').click();
   await expect(page.getByRole("heading", { name: "科研概览" })).toBeVisible();
   await expect(page.getByText("1URN", { exact: true }).first()).toBeVisible();
@@ -48,9 +61,18 @@ test("科技首页与工作台入口，科研概览与结构库侧栏切换", as
 test("移动端首页、结构数据库和单栏访问", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await home(page, "home-mobile");
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+  await expectRepositoryLink(page);
+  const brand = await page.locator(".public-nav .logo").boundingBox();
+  const repo = await page.locator(".public-nav .repository-link").boundingBox();
+  expect(brand!.x + brand!.width).toBeLessThan(repo!.x);
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/library");
   await expect(page.getByTestId("item-1URN")).toBeVisible();
   await snapshot(page, "library-mobile");
+  await page.getByRole("button", { name: "打开导航" }).click();
+  await expectRepositoryLink(page);
 });
 
 test("结构数据库搜索、收藏、持久化和打开指定条目", async ({ page }) => {

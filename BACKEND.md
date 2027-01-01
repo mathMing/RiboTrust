@@ -12,7 +12,7 @@ npm.cmd run build
 npm.cmd run start -- --port 3418
 ```
 
-在浏览器打开 [首页](http://127.0.0.1:3418) 或 [健康检查](http://127.0.0.1:3418/api/health)。首次请求 API 时会在一个事务内执行 [建表脚本](db/001_initial.sql)，并从 `public/structures` 和 `lib/server/fixtures.ts` 导入内置样例及固定模拟记录。后续启动保留已有数据。模式版本记录在 `PRAGMA user_version`。新增数据版本时，应在 `lib/server/database.ts` 增加后续迁移，避免覆盖用户数据与历史报告。
+在浏览器打开 首页 `http://127.0.0.1:3418` 或 健康检查 `http://127.0.0.1:3418/api/health`。首次请求 API 时会在一个事务内执行 [建表脚本](db/001_initial.sql)，并从 `public/structures` 和 `lib/server/fixtures.ts` 导入内置样例及固定模拟记录。后续启动保留已有数据。模式版本记录在 `PRAGMA user_version`。新增数据版本时，应在 `lib/server/database.ts` 增加后续迁移，避免覆盖用户数据与历史报告。
 
 开发环境使用 `npm.cmd run dev`。应用默认只监听 127.0.0.1。Node.js 22.20 自带的 `node:sqlite` 会显示实验性功能提醒。当前实现面向本机竞赛演示与个人使用，文件解析和数据库访问使用同一 Node.js 进程。大文件导入会暂时占用该进程。没有公网部署、账号登录和跨设备同步。
 
