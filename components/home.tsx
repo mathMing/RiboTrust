@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Database,
   Grip,
+  MessageCircleQuestion,
   Pause,
   Play,
   RotateCcw,
@@ -349,6 +350,10 @@ export function Home() {
                 </Link>
               </Button>
             </div>
+            <Link className="hero-ask" href="/assistant">
+              <MessageCircleQuestion size={18} /> AI 复核问答{" "}
+              <ArrowUpRight size={15} />
+            </Link>
             <div className="hero-legend">
               <span>
                 <i />

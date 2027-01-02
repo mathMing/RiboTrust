@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="https://8.133.201.236:8443/"><strong>在线体验</strong></a> ·
+  <a href="https://8.133.201.236:8443/assistant"><strong>在线 AI 复核问答</strong></a> ·
   <a href="https://github.com/mathMing/RiboTrust/releases/download/v0.1.2/RiboTrust-Mandarin.mp4"><strong>下载两分钟演示</strong></a> ·
   <a href="https://github.com/mathMing/RiboTrust/releases/download/v0.1.2/RiboTrust-Mandarin.srt">中文字幕</a> ·
   <a href="#科研结果">科研结果</a> ·
@@ -21,6 +22,12 @@
 **如果只能复核一半的预测结构，应该先看哪些？** RiboTrust 用公开的 AlphaFold 3 预测结果比较复核名单，再用独立的三维样例演示如何定位残基、记录判断和生成报告。
 
 > 在线版通过 HTTPS 免登录访问，仅提供公开样例和只读数据。三维交互需要 WebGL 2，设备不支持时可下载上方普通话演示。保存复核记录请使用本机版。
+
+## [在线提问](https://8.133.201.236:8443/assistant)
+
+试问“五年合计，50% 预算下还漏查了多少个失败目标？” 页面会显示 **59 个**，并列出计算过程（181 − 122）、对应年份和复核名单的召回率。支持 5 个年份、3 档预算和 10 项指标。
+
+问答服务从年度汇总检索数据，由 Qwen2.5-0.5B-Instruct 量化模型提取数字，程序再核对计算值。模型原文和校验状态可以展开查看。问题只用于当次查询，服务不访问私人工作区。[部署与本地运行](assistant/README.md)
 
 ## 用 1URN 走完一次复核
 
