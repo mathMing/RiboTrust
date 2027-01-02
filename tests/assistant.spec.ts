@@ -48,7 +48,9 @@ test("从首页进入问答并检查校验信息、移动端和错误提示", as
     .getByRole("textbox", { name: "输入复核问题" })
     .fill("2025年的漏查数");
   await page.getByRole("button", { name: "查询", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText("年份超出范围");
+  await expect(page.locator(".qa").getByRole("alert")).toContainText(
+    "年份超出范围",
+  );
   await expect(page.locator(".qa-number")).toHaveCount(0);
 });
 test("问答 API 拒绝跨源请求", async ({ request }) => {
