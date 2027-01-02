@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import {
   Download,
@@ -76,6 +77,12 @@ export default function Evidence() {
           <p>{scope}</p>
         </div>
         <div className="page-actions">
+          <Button asChild variant="outline">
+            <Link href={"/assistant?year=" + year + "&budget=" + budget}>
+              AI 复核问答
+              <ArrowUpRight />
+            </Link>
+          </Button>
           <Button variant="outline" onClick={() => window.print()}>
             <Printer />
             打印摘要

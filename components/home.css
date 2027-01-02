@@ -890,3 +890,17 @@
     font-size: 12px;
   }
 }
+
+.home .hero-ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  pointer-events: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: #62dfca;
+}
+.home .hero-ask:hover {
+  color: white;
+}

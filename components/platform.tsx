@@ -16,6 +16,7 @@ import {
   Box,
   ChartNoAxesCombined,
   ChartColumnIncreasing,
+  MessageCircleQuestion,
   Columns2,
   Database,
   GitBranch,
@@ -265,6 +266,11 @@ function Navigation({
               href: "/research",
               title: "科研证据",
               icon: ChartColumnIncreasing,
+            },
+            {
+              href: "/assistant",
+              title: "AI 复核问答",
+              icon: MessageCircleQuestion,
             },
           ]}
         />

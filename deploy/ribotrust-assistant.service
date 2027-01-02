@@ -1,0 +1,27 @@
+[Unit]
+Description=RiboTrust public review assistant
+After=network.target
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/ribotrust/assistant
+Environment=RIBOTRUST_GGUF=/opt/ribotrust/assistant/qwen.gguf
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/opt/ribotrust/assistant/env/bin/python -B assistant/server.py
+Restart=on-failure
+RestartSec=5
+MemoryMax=790M
+CPUQuota=155%
+TasksMax=32
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+InaccessiblePaths=-/var/lib/ribotrust -/opt/ribotrust/tls -/etc/ribotrust
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

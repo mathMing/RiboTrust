@@ -33,6 +33,8 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
+      - name: Test review assistant without model weights
+        run: python3 -m unittest discover -s assistant
       - run: npm run check:repo
         env:
           RIBOTRUST_PR_TITLE: ${{ github.event.pull_request.title }}
